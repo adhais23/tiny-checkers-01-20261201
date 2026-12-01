@@ -24,7 +24,7 @@ def J(B,i,s,p,t,o):
   elif not J(B,l,s,p,t,o):o.append((tuple(p),tuple(t)))
   p.pop();t.pop();B[l]=0;B[m]=v;B[i]=q
  return d
-def G(B,s):
+def Mv(B,s):
  c=[];q=[]
  for i,p in enumerate(B):
   if p*s>0:
@@ -36,7 +36,7 @@ def G(B,s):
     for m,l in N[i]:
      if not B[m] and (not w or (m>>2)-a==f):q.append(((i,m),()))
  return c or q
-def V(B):
+def Ev(B):
  s=0;n=0
  for i,p in enumerate(B):
   a=i>>2
@@ -51,10 +51,10 @@ def A(B,m):
  if abs(v)==1 and (p[-1]>>2)==(7 if v>0 else 0):v=2 if v>0 else -2
  B[p[-1]]=v
 T={};K=[0]*256;H={};n=0
-class S(Exception):pass
-def R(B,s,d,a,b,c,y):
+class St(Exception):pass
+def Sr(B,s,d,a,b,c,y):
  global n;n+=1
- if n>20000:raise S
+ if n>20000:raise St
  if c>=40:return 0
  t=None;k=None
  if d>0:
@@ -63,11 +63,11 @@ def R(B,s,d,a,b,c,y):
    if t[2]==0:return t[1]
    if t[2]==1 and t[1]>=b:return t[1]
    if t[2]==2 and t[1]<=a:return t[1]
- M=G(B,s)
+ M=Mv(B,s)
  if not M:return-100000-d
  if d<=0:
   M=[m for m in M if m[1]]
-  if not M:return V(B)*s
+  if not M:return Ev(B)*s
  z=t[3] if t else None;w=-10**9;g=M[0];A2=a
  k1=K[y*2] if y<128 else 0;k2=K[y*2+1] if y<128 else 0
  def o(m):
@@ -82,7 +82,7 @@ def R(B,s,d,a,b,c,y):
  if z in M:M.remove(z);M.insert(0,z)
  for m in M:
   p,q=m;v=[B[p[0]]]+[B[x] for x in q]+[B[p[-1]]];A(B,m)
-  x=-R(B,-s,d-1,-b,-A2,0 if q else c+1,y+1)
+  x=-Sr(B,-s,d-1,-b,-A2,0 if q else c+1,y+1)
   B[p[-1]]=v[-1]
   for t2,s2 in zip(q,v[1:-1]):B[t2]=s2
   B[p[0]]=v[0]
@@ -95,9 +95,9 @@ def R(B,s,d,a,b,c,y):
    break
  if d>0:T[k]=(d,w,2 if w<=a else 1 if w>=b else 0,g)
  return w
-def C(B,s,c):
+def Bm(B,s,c):
  global n
- M=G(B,s)
+ M=Mv(B,s)
  if not M:return None,-100000
  if len(M)==1:return M[0],0
  n=0;T.clear();w=M[0];v=0;d=1;o=list(B)
@@ -106,14 +106,14 @@ def C(B,s,c):
    u=None;a=-10**9
    for m in M:
     p,q=m;z=[B[p[0]]]+[B[x] for x in q]+[B[p[-1]]];A(B,m)
-    x=-R(B,-s,d-1,-10**9,-a,0 if q else c+1,1)
+    x=-Sr(B,-s,d-1,-10**9,-a,0 if q else c+1,1)
     B[p[-1]]=z[-1]
     for t2,s2 in zip(q,z[1:-1]):B[t2]=s2
     B[p[0]]=z[0]
     if x>a:a=x;u=m
    if u:w=u;v=a;M.remove(w);M.insert(0,w)
    d+=1
- except S:pass
+ except St:pass
  finally:B[:]=o
  return w,v
 F="abcdefgh"
@@ -126,7 +126,7 @@ while 1:
   p=g["position"].split();B=[0]*32
   for i,h in enumerate(p[0]):B[i]={"b":1,"B":2,"w":-1,"W":-2}.get(h,0)
   s=1 if p[1]=="b" else -1
-  m,_=C(B,s,int(p[2]))
+  m,_=Bm(B,s,int(p[2]))
   if m is None:g=P("/resign",{"game":g["game"]});break
   g=P("/move",{"game":g["game"],"move":"".join(Q(i) for i in m[0])})
  print(f"game {g['game']}: {g['outcome']} by {g['reason']} vs {g.get('opponent_name')} ({g.get('opponent_rating')})",file=sys.stderr)
